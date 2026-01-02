@@ -1,0 +1,81 @@
+/* src/ClickCounter.css */
+
+/* Khung bao ngoài (Card) */
+.counter-container {
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 16px;
+  padding: 30px;
+  max-width: 350px;
+  margin: 20px auto; /* Căn giữa màn hình */
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Tiêu đề */
+.counter-container h2 {
+  margin-top: 0;
+  color: #333;
+  font-size: 1.5rem;
+}
+
+/* Khu vực hiển thị số đếm (Nổi bật nhất) */
+.count-display {
+  font-size: 6rem; /* Số cực to */
+  font-weight: 800;
+  color: #3b82f6; /* Màu xanh dương hiện đại */
+  margin: 20px 0;
+  line-height: 1;
+  text-shadow: 2px 2px 0px #ebf4ff; /* Hiệu ứng bóng nhẹ */
+  transition: transform 0.1s ease-in-out; /* Để làm hiệu ứng nảy khi bấm */
+}
+
+/* Nhóm các nút bấm */
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 15px; /* Khoảng cách giữa 2 nút */
+  margin-top: 20px;
+}
+
+/* Style chung cho nút */
+.counter-btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.counter-btn:active {
+  transform: scale(0.95); /* Hiệu ứng nhấn xuống */
+}
+
+/* Nút Tăng (Primary) */
+.btn-primary {
+  background-color: #3b82f6;
+  color: white;
+  box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+}
+
+.btn-primary:hover {
+  background-color: #2563eb;
+  box-shadow: 0 6px 15px rgba(59, 130, 246, 0.4);
+}
+
+/* Nút Reset (Secondary) */
+.btn-secondary {
+  background-color: #f3f4f6;
+  color: #4b5563;
+}
+
+.btn-secondary:hover {
+  background-color: #e5e7eb;
+  color: #1f2937;
+}

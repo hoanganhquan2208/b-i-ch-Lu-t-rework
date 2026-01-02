@@ -1,0 +1,41 @@
+/* Bài 2 */
+.count-display {
+  font-size: 4rem;
+  font-weight: bold;
+  color: #007bff;
+  margin: 20px 0;
+}
+
+/* Bài 3 */
+.subject-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.subject-badge {
+  padding: 10px 20px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.subject-badge.active {
+  background-color: #28a745; /* Màu xanh lá */
+  color: white;
+  border-color: #28a745;
+  font-weight: bold;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}

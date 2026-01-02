@@ -1,0 +1,152 @@
+/* --- 1. Cài đặt chung & Biến màu sắc --- */
+:root {
+  --primary-color: #4f46e5; /* Màu tím xanh hiện đại */
+  --sidebar-bg: #1e1e2d;    /* Màu nền sidebar tối */
+  --sidebar-text: #a2a3b7;  /* Màu chữ sidebar */
+  --header-bg: #ffffff;
+  --main-bg: #f3f4f6;       /* Màu nền tổng thể xám nhạt */
+  --text-color: #333;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--main-bg);
+  color: var(--text-color);
+}
+
+/* --- 2. Layout Grid Chính --- */
+.layout-container {
+  display: grid;
+  height: 100vh;
+  /* Sidebar cố định 260px, phần còn lại tự dãn */
+  grid-template-columns: 260px 1fr; 
+  grid-template-rows: 70px 1fr 40px; 
+  grid-template-areas: 
+    "sidebar header"
+    "sidebar main"
+    "sidebar footer"; /* Sidebar chạy dài từ trên xuống dưới */
+}
+
+/* --- 3. Sidebar (Cột bên trái) --- */
+.sidebar {
+  grid-area: sidebar;
+  background-color: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  box-shadow: 4px 0 10px rgba(0,0,0,0.05);
+  z-index: 10;
+}
+
+.sidebar h2 { /* Logo hoặc tên App */
+  color: #fff;
+  margin-top: 0;
+  margin-bottom: 30px;
+  font-size: 1.5rem;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.sidebar ul { list-style: none; padding: 0; }
+.sidebar li {
+  padding: 12px 15px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.sidebar li:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  transform: translateX(5px); /* Hiệu ứng trượt nhẹ sang phải */
+}
+
+/* --- 4. Header (Thanh trên cùng) --- */
+.header {
+  grid-area: header;
+  background-color: var(--header-bg);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* Đẩy menu sang phải */
+  padding: 0 30px;
+  box-shadow: var(--shadow);
+  z-index: 5;
+}
+
+.header nav a {
+  text-decoration: none;
+  color: #555;
+  margin-left: 30px;
+  font-weight: 600;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.header nav a:hover {
+  color: var(--primary-color);
+}
+
+/* Hiệu ứng gạch chân khi hover menu header */
+.header nav a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background-color: var(--primary-color);
+  transition: width 0.3s;
+}
+.header nav a:hover::after { width: 100%; }
+
+/* --- 5. Main Content (Nội dung chính) --- */
+.main-content {
+  grid-area: main;
+  background-color: var(--main-bg);
+  padding: 30px;
+  overflow-y: auto;
+}
+
+/* Tạo style thẻ Card cho các nội dung con (Home/About) */
+.main-content > div { 
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  min-height: 100%; /* Để card dài ít nhất bằng màn hình */
+}
+
+/* --- 6. Footer --- */
+.footer {
+  grid-area: footer;
+  background-color: var(--main-bg);
+  color: #888;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.85rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* --- 7. Responsive (Mobile) --- */
+@media (max-width: 768px) {
+  .layout-container {
+    grid-template-columns: 1fr;
+    grid-template-rows: 60px auto 1fr 50px;
+    grid-template-areas: 
+      "header"
+      "sidebar"
+      "main"
+      "footer";
+  }
+  
+  .sidebar { 
+    flex-direction: row; /* Menu ngang trên mobile */
+    overflow-x: auto; /* Cho phép trượt ngang nếu nhiều

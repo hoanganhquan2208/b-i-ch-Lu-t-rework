@@ -1,0 +1,132 @@
+/* src/UserSettings.css */
+
+/* 1. Định nghĩa biến màu sắc cho 2 chế độ */
+.theme-light {
+  --bg-color: #ffffff;
+  --text-color: #333333;
+  --input-bg: #f9f9f9;
+  --input-border: #cccccc;
+  --btn-bg: #4a90e2;
+  --shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.theme-dark {
+  --bg-color: #2c3e50;    /* Màu nền tối */
+  --text-color: #ecf0f1;  /* Chữ màu trắng sáng */
+  --input-bg: #34495e;    /* Input tối hơn nền chút */
+  --input-border: #5dade2;
+  --btn-bg: #27ae60;      /* Nút màu xanh lá */
+  --shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+/* 2. Áp dụng biến vào Container */
+.settings-container {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  box-shadow: var(--shadow);
+  
+  border-radius: 12px;
+  padding: 30px;
+  max-width: 400px;
+  width: 100%;
+  margin: 20px auto;
+  font-family: 'Segoe UI', sans-serif;
+  transition: all 0.3s ease; /* Hiệu ứng chuyển màu mượt mà */
+}
+
+/* Các thành phần bên trong */
+.settings-container h2 {
+  text-align: center;
+  margin-top: 0;
+  border-bottom: 1px solid var(--input-border);
+  padding-bottom: 15px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+/* Style cho Input và Select */
+input[type="text"],
+input[type="email"],
+select {
+  padding: 10px;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  font-size: 16px;
+  background-color: var(--input-bg);
+  color: var(--text-color);
+  outline: none;
+}
+
+/* Radio buttons layout */
+.radio-group {
+  display: flex;
+  gap: 20px;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-weight: normal;
+}
+
+/* Checkbox layout */
+.checkbox-group {
+  flex-direction: row;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+/* Nút Lưu */
+.btn-save {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--btn-bg);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: opacity 0.2s;
+}
+
+.btn-save:hover {
+  opacity: 0.9;
+}
+
+/* Thông báo thành công */
+.success-msg {
+  margin-top: 15px;
+  padding: 10px;
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: bold;
+  animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
